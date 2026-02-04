@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Rock Paper Scissors | Arcade Hub{% endblock %}
+
+{% block content %}
+<style>
+    .rps-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .choices {
+        display: flex;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .choice-btn {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: var(--card-bg);
+        border: 2px solid var(--glass-border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: var(--text-color);
+    }
+
+    .choice-btn:hover {
+        transform: scale(1.1);
+        border-color: var(--primary-color);
+        box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+    }
+
+    .choice-btn i {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .display-area {
+        display: flex;
+        justify-content: space-around;
+        width: 100%;
+        margin: 3rem 0;
+        min-height: 150px;
+        align-items: center;
+    }
+
+    .player-choice,
+    .computer-choice {
+        text-align: center;
+    }
+
+    .result-text {
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 1rem 0;
+        height: 3rem;
+    }
+
+    .choice-icon-large {
+        font-size: 4rem;
+        margin-top: 1rem;
+        display: block;
+        min-height: 4.5rem;
+    }
+</style>
+
+<div class="game-container glass">
+    <div class="mode-selector">
+        <button class="mode-btn active" data-mode="pvc">Vs Computer</button>
+        <button class="mode-btn" data-mode="pvp">Local 1v1</button>
+    </div>
+
+    <div class="rps-container">
+        <div class="game-ui">
+            <div class="score-display">P1: <span id="playerScore">0</span></div>
+            <div class="score-display">P2/CPU: <span id="computerScore">0</span></div>
+        </div>
+
+        <div class="display-area">
+            <div class="player-choice">
+                <h3>PLAYER 1</h3>
+                <i id="playerIcon" class="choice-icon-large"></i>
+            </div>
+            <div class="result-text" id="resultText">Pick one!</div>
+            <div class="computer-choice">
+                <h3 id="p2Label">CPU</h3>
+                <i id="computerIcon" class="choice-icon-large"></i>
+            </div>
+        </div>
+
+        <div id="pvpInstructions" class="pvp-controls" style="display: none; margin-bottom: 2rem;">
+            <div>
+                <span style="color: var(--primary-color); font-weight: bold;">Player 1</span>
+                <div><span class="key-cap">A</span> Rock <span class="key-cap">S</span> Paper <span
+                        class="key-cap">D</span> Scissors</div>
+            </div>
+            <div style="text-align: right;">
+                <span style="color: var(--accent-color); font-weight: bold;">Player 2</span>
+                <div><span class="key-cap">J</span> Rock <span class="key-cap">K</span> Paper <span
+                        class="key-cap">L</span> Scissors</div>
+            </div>
+        </div>
+
+        <div class="choices" id="pvcChoices">
+            <div class="choice-btn" data-choice="rock">
+                <i class="fas fa-hand-fist"></i>
+                <span>Rock</span>
+            </div>
+            <div class="choice-btn" data-choice="paper">
+                <i class="fas fa-hand"></i>
+                <span>Paper</span>
+            </div>
+            <div class="choice-btn" data-choice="scissors">
+                <i class="fas fa-hand-scissors"></i>
+                <span>Scissors</span>
+            </div>
+        </div>
+
+        <button id="resetBtn" class="btn btn-primary" style="margin-top: 3rem;">Reset Score</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/rps.js') }}"></script>
+{% endblock %}

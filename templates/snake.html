@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Snake Master | Arcade Hub{% endblock %}
+
+{% block content %}
+<div class="game-container glass">
+    <div class="mode-selector">
+        <button class="mode-btn active" data-mode="single">Solo Play</button>
+        <button class="mode-btn" data-mode="pvp">Local 1v1</button>
+    </div>
+
+    <div class="game-ui">
+        <div id="p1ScoreBox" class="score-display">P1: <span id="score">0</span></div>
+        <div id="p2ScoreBox" class="score-display" style="display: none;">P2: <span id="score2">0</span></div>
+        <div id="highScoreBox" class="score-display">High Score: <span id="highScore">0</span></div>
+        <button id="resetBtn" class="btn btn-primary">Reset Game</button>
+    </div>
+
+    <div class="game-board">
+        <canvas id="snakeCanvas" width="500" height="500"></canvas>
+    </div>
+
+    <div id="controlsInfo" style="text-align: center; opacity: 0.7; margin-top: 1rem;">
+        <p id="singleControls">Use <b>Arrow Keys</b> or <b>WASD</b> to control.</p>
+        <div id="pvpControls" style="display: none; justify-content: space-around; width: 100%;">
+            <p><span style="color: var(--primary-color);">P1:</span> <b>Arrow Keys</b></p>
+            <p><span style="color: var(--accent-color);">P2:</span> <b>WASD Keys</b></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/snake.js') }}"></script>
+{% endblock %}

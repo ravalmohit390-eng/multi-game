@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Arcade Hub{% endblock %}
+
+{% block content %}
+<header style="text-align: center; margin-bottom: 3rem;">
+    <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 1rem;">Select Your Challenge</h1>
+    <p style="opacity: 0.7; font-size: 1.1rem; margin-bottom: 1.5rem;">Choose a game and test your skills. Play in
+        browser or download below.</p>
+    <button id="installAppBtn" class="btn btn-primary"
+        style="display: none; margin: 0 auto; gap: 0.5rem; align-items: center;">
+        <i class="fas fa-download"></i> Install Arcade Hub
+    </button>
+</header>
+
+<div class="game-grid">
+    <a href="/game/snake" class="game-card glass">
+        <i class="fas fa-snake"></i>
+        <h3>Snake Master</h3>
+        <p>Solo play or <b>1v1 Battle</b>. Don't hit the walls!</p>
+    </a>
+
+    <a href="/game/tictactoe" class="game-card glass">
+        <i class="fas fa-times"></i>
+        <h3>Tic-Tac-Toe</h3>
+        <p>Smart AI or <b>Local PvP</b> mode.</p>
+    </a>
+
+    <a href="/game/rps" class="game-card glass">
+        <i class="fas fa-hand-fist"></i>
+        <h3>Rock Paper Scissors</h3>
+        <p>CPU challenge or <b>1v1 Keyboard Showdown</b>.</p>
+    </a>
+
+    <a href="/game/memory" class="game-card glass">
+        <i class="fas fa-brain"></i>
+        <h3>Memory Match</h3>
+        <p>Solo training or <b>1v1 Turn-Based Battle</b>.</p>
+    </a>
+</div>
+{% endblock %}
